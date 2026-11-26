@@ -1,6 +1,6 @@
 FROM alpine:3.19 AS builder
 
-ARG MKGMAP_VERSION=r4923
+ARG MKGMAP_VERSION=r4924
 
 RUN apk add --no-cache wget unzip
 
