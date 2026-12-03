@@ -1,24 +1,46 @@
 FROM alpine:3.19 AS builder
 
 ARG MKGMAP_VERSION=r4924
+ARG GMT_URL=http://www.gmaptool.eu/sites/default/files/lgmt08220.zip
+ARG GMT_SHA256=
+ARG MKGMAP_SHA256=
 
-RUN apk add --no-cache wget unzip
+RUN apk add --no-cache wget unzip ca-certificates
 
 WORKDIR /build
 
-RUN wget -q "http://www.gmaptool.eu/sites/default/files/lgmt08220.zip" && \
-    unzip -q lgmt08220.zip gmt && \
-    mkdir -p /out && \
-    cp gmt /out/gmt && \
+RUN set -eux; \
+    wget -q -O /tmp/lgmt.zip "$GMT_URL"; \
+    if [ -n "$GMT_SHA256" ]; then \
+        printf '%s  %s\n' "$GMT_SHA256" /tmp/lgmt.zip > /tmp/lgmt.zip.sha256; \
+        sha256sum -c /tmp/lgmt.zip.sha256; \
+    else \
+        echo "WARNING: GMT_SHA256 not set, skipping checksum verification"; \
+    fi; \
+    unzip -q /tmp/lgmt.zip gmt -d /tmp/gmt; \
+    mkdir -p /out; \
+    cp /tmp/gmt/gmt /out/gmt; \
     chmod 0755 /out/gmt
 
-RUN wget -q "https://www.mkgmap.org.uk/download/mkgmap-${MKGMAP_VERSION}.zip" && \
-    unzip -q "mkgmap-${MKGMAP_VERSION}.zip" -d mkgmap && \
-    mkdir -p /out/mkgmap && \
-    cp -a "mkgmap/mkgmap-${MKGMAP_VERSION}/." /out/mkgmap/
+RUN set -eux; \
+    wget -q -O /tmp/mkgmap.zip "https://www.mkgmap.org.uk/download/mkgmap-${MKGMAP_VERSION}.zip"; \
+    if [ -n "$MKGMAP_SHA256" ]; then \
+        printf '%s  %s\n' "$MKGMAP_SHA256" /tmp/mkgmap.zip > /tmp/mkgmap.zip.sha256; \
+        sha256sum -c /tmp/mkgmap.zip.sha256; \
+    else \
+        echo "WARNING: MKGMAP_SHA256 not set, skipping checksum verification"; \
+    fi; \
+    unzip -q /tmp/mkgmap.zip -d /tmp/mkgmap; \
+    mkdir -p /out/mkgmap; \
+    cp -a "/tmp/mkgmap/mkgmap-${MKGMAP_VERSION}/." /out/mkgmap/
 
 
 FROM alpine:3.19
+
+LABEL org.opencontainers.image.title="openmtbmap/openvelomap Garmin image builder" \
+      org.opencontainers.image.description="Build Garmin gmapsupp.img files from openmtbmap.org and openvelomap.org downloads" \
+      org.opencontainers.image.source="https://github.com/fhausmann/openmtbmap_openvelomap_linux" \
+      org.opencontainers.image.licenses="CC-BY-SA-3.0"
 
 RUN apk add --no-cache bash p7zip openjdk17-jre-headless
 
