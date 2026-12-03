@@ -20,7 +20,7 @@ RUN wget -q "https://www.mkgmap.org.uk/download/mkgmap-${MKGMAP_VERSION}.zip" &&
 
 FROM alpine:3.19
 
-RUN apk add --no-cache zsh p7zip openjdk17-jre-headless
+RUN apk add --no-cache bash p7zip openjdk17-jre-headless
 
 COPY --from=builder /out/gmt /usr/local/bin/gmt
 COPY --from=builder /out/mkgmap /usr/local/share/mkgmap
