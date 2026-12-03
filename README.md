@@ -79,6 +79,22 @@ docker build \
   -t omtb .
 ```
 
+## Attribution
+
+This repository is a fork of the original openmtbmap/openvelomap Garmin image
+script created by Bernhard Tittelbach `<xro@realraum.at>` in 2012. The original
+copyright notice is kept in `create_omtb_garmin_img.sh`.
+
+Changes made in this fork include the port from zsh to bash, hardened error
+handling and cleanup, Docker/container packaging, CI workflows and
+documentation.
+
+Third-party components bundled in the container (mkgmap, gmt and the Alpine
+packages) keep their own licenses; see their respective upstream projects.
+
 ## License
 
-CC BY-SA 3.0. See [LICENSE](LICENSE).
+All original and modified source in this repository is distributed under the
+Creative Commons Attribution-ShareAlike 3.0 Unported License (CC BY-SA 3.0).
+See [LICENSE](LICENSE) for the full text or
+<https://creativecommons.org/licenses/by-sa/3.0/>.

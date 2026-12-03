@@ -1,6 +1,9 @@
 #!/usr/bin/env bash
-# License: Creative Commons Share Alike 3.0
+# SPDX-License-Identifier: CC-BY-SA-3.0
+# License: Creative Commons Attribution-ShareAlike 3.0 Unported
+#          https://creativecommons.org/licenses/by-sa/3.0/
 # Copyright: 2012, Bernhard Tittelbach <xro@realraum.at>
+# Modifications: 2026, Fabian Hausmann and contributors
 # Thanks to malenki on #osm-de@oftc.net for constructive input and nagging me into making this thing useable in the first place
 # Thanks to Thomas Friebel who fixed some typos and noted that in some extracted openmtbmaps the numbered image files start with 0001 instead of 0000
 

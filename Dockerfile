@@ -39,6 +39,8 @@ FROM alpine:3.19
 
 LABEL org.opencontainers.image.title="openmtbmap/openvelomap Garmin image builder" \
       org.opencontainers.image.description="Build Garmin gmapsupp.img files from openmtbmap.org and openvelomap.org downloads" \
+      org.opencontainers.image.authors="Bernhard Tittelbach <xro@realraum.at>, Fabian Hausmann" \
+      org.opencontainers.image.url="https://github.com/fhausmann/openmtbmap_openvelomap_linux" \
       org.opencontainers.image.source="https://github.com/fhausmann/openmtbmap_openvelomap_linux" \
       org.opencontainers.image.licenses="CC-BY-SA-3.0"
 
@@ -49,5 +51,7 @@ COPY --from=builder /out/mkgmap /usr/local/share/mkgmap
 COPY create_omtb_garmin_img.sh /usr/local/bin/create_omtb_garmin_img.sh
 
 RUN chmod +x /usr/local/bin/gmt /usr/local/bin/create_omtb_garmin_img.sh
+
+COPY LICENSE README.md /usr/local/share/doc/openmtbmap_openvelomap_linux/
 
 ENTRYPOINT ["/usr/local/bin/create_omtb_garmin_img.sh", "-m", "/usr/local/share/mkgmap/mkgmap.jar"]
