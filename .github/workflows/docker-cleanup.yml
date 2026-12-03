@@ -1,20 +1,25 @@
+name: Docker cleanup
 
 on:
   workflow_dispatch:
   schedule:
-    - cron: "0 0 * * *"  # every hour
+    - cron: "0 0 * * *"  # daily at midnight UTC
 
 jobs:
   clean:
     runs-on: ubuntu-latest
-    name: Delete old test images
+    permissions:
+      contents: read
+    name: Delete old container images
     steps:
+      # Requires a personal access token with the delete:packages scope,
+      # stored in the repository secret GHCR_PAT.
       - uses: snok/container-retention-policy@v3.0.0
         with:
-          account: user
-          token: ${{ secrets.GITHUB_TOKEN }}
+          account: fhausmann
+          token: ${{ secrets.GHCR_PAT }}
           image-names: "openmtbmap_openvelomap_linux"
-          image-tags: "!master"  # target any image that has a tag starting with the word test or dev
+          image-tags: "master"  # only prune old rolling master builds, keep releases
           cut-off: 1w
           keep-n-most-recent: 5
           dry-run: false
