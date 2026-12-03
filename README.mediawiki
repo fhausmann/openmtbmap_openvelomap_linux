@@ -3,7 +3,7 @@ __NOTOC__
 
 === Requirements ===
 
-* zsh
+* bash
 * 7z
 * mkgmap OR wine
 
@@ -13,7 +13,7 @@ gmt linux version can be downloaded from http://www.gmaptool.eu/en/content/gmapt
 
 ==== Installation of required files on Debian/Ubuntu ====
 
-  sudo apt-get install zsh p7zip-full
+  sudo apt-get install bash p7zip-full
   wget http://www.gmaptool.eu/sites/default/files/lgmt08220.zip
   unzip lgmt08220.zip gmt
   sudo mv gmt /usr/local/bin/
@@ -22,18 +22,18 @@ also, get newest mkgmap from http://www.mkgmap.org.uk/snapshots/ and install (ak
 
 ==== Installation of required files on Gentoo ====
 
-  emerge zsh p7zip mkgmap
+  emerge bash p7zip mkgmap
   wget http://www.gmaptool.eu/sites/default/files/lgmt08220.zip
   unzip lgmt08220.zip gmt
   sudo mv gmt /usr/local/bin/
 
-==== Installation of required files on openSUSE ====  
+==== Installation of required files on openSUSE ====
 
   add GEO-repo from opensuse's open build service according to your version
   http://download.opensuse.org/repositories/Application:/Geo/
   e.g. http://download.opensuse.org/repositories/Application:/Geo/ for openSUSE 13.1
   Using YaST - "Software Management" to search for and install GMT, mkgmap and p7zip
-  
+
   Alternativly use the following commands on the command line
   zypper ar http://download.opensuse.org/repositories/Application:/Geo/openSUSE_13.1/ GEO
   zypper ref
@@ -58,3 +58,5 @@ also, get newest mkgmap from http://www.mkgmap.org.uk/snapshots/ and install (ak
      -g <path/to/gmt>
      -m <path/to/mkgmap.jar>
      -o <path/to/outputdir>
+     -V, --version          Print version and exit
+     -h, --help             Show this help and exit

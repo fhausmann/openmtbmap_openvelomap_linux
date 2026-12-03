@@ -1,2 +1,13 @@
-.*
+# OS / editor cruft
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Local environment files
+.env
+.env.*
+
+# Build artifacts
 /OMTB_tmp/
+*.img
