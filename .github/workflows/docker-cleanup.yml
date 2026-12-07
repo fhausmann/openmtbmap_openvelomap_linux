@@ -18,6 +18,7 @@ jobs:
       - uses: snok/container-retention-policy@v3.0.0
         with:
           account: user
+          token: ${{ secrets.GITHUB_TOKEN }}
           image-names: "openmtbmap_openvelomap_linux"
           image-tags: "master"  # only prune old rolling master builds, keep releases
           cut-off: 1w
