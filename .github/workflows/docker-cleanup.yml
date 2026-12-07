@@ -10,14 +10,17 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+      packages: write
     name: Delete old container images
     steps:
-      # Requires a personal access token with the delete:packages scope,
-      # stored in the repository secret GHCR_PAT.
+      # Uses GHCR_PAT if it is configured (a classic PAT with the `delete:packages`
+      # scope), otherwise falls back to the built-in GITHUB_TOKEN. For GITHUB_TOKEN
+      # to work, this repository needs the `Admin` role under
+      # Package Settings > Manage Actions Access for the image.
       - uses: snok/container-retention-policy@v3.0.0
         with:
-          account: fhausmann
-          token: ${{ secrets.GHCR_PAT }}
+          account: user
+          token: ${{ secrets.GHCR_PAT || secrets.GITHUB_TOKEN }}
           image-names: "openmtbmap_openvelomap_linux"
           image-tags: "master"  # only prune old rolling master builds, keep releases
           cut-off: 1w
